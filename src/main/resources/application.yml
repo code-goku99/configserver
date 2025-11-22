@@ -1,0 +1,29 @@
+server:
+  port: 8071
+
+spring:
+  application:
+    name: configserver
+
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/code-goku99/rent-config-repo.git
+          clone-on-start: true #clone the github repo on start up
+          force-pull: true # when config server restart take the latest pull for git
+          default-label: main
+          timeout: 5  # to connect to github repo within 5 seconds
+
+#          username: your-git-username     # optional (private repo)
+#          password: your-git-token        # or personal access token
+
+
+## for encryption
+encrypt:
+  key: "12345"
+
+#  http://localhost:8071/encrypt
+#  TEXT format
+#  give any value Ex: john.doe@example.com -with the above it will generate an encrypted key
+#  which can be used in config repo of git as
